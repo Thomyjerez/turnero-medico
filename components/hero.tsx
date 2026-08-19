@@ -37,7 +37,7 @@ const heroBenefits = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-slate-50">
+    <section className="relative overflow-hidden bg-slate-50 scroll-mt-24">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-96 bg-gradient-to-b from-teal-100/50 to-transparent" />
       <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-5 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-24">
         
@@ -70,7 +70,7 @@ export function Hero() {
           </ul>
         </div>
 
-        <div id="contacto" className="lg:pl-4">
+        <div id="contacto" className="lg:pl-4 scroll-mt-24">
           <ContactForm />
         </div>
       </div>
