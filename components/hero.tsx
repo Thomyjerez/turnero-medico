@@ -1,4 +1,4 @@
-import ContactForm from "./contact-form"; 
+import ContactForm from "./contact-form";
 
 const heroBenefits = [
   {
@@ -40,8 +40,7 @@ export function Hero() {
     <section className="relative overflow-hidden bg-slate-50 scroll-mt-24">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-96 bg-gradient-to-b from-teal-100/50 to-transparent" />
       <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-5 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-24">
-        
-        <div className="flex flex-col justify-center">
+        <div id="especialidades" className="flex flex-col justify-center scroll-mt-32">
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-teal-200 bg-white px-3 py-1 text-xs font-semibold text-teal-700">
             <span className="h-2 w-2 rounded-full bg-teal-600" />
             Agenda abierta {new Date().getFullYear()}
@@ -55,7 +54,7 @@ export function Hero() {
             Reserva tu consulta médica hoy mismo. Contamos con tecnología de última generación y un equipo humano dedicado a tu bienestar.
           </p>
 
-          <ul id="especialidades" className="mt-10 grid gap-4 sm:grid-cols-3">
+          <ul className="mt-10 grid gap-4 sm:grid-cols-3">
             {heroBenefits.map((benefit) => (
               <li key={benefit.title} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-teal-600">
