@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
+
 export default function ContactForm() {
   const router = useRouter();
   
@@ -131,22 +132,16 @@ export default function ContactForm() {
           </div>
         </div>
 
-        <div>
+     <div>
           <label className="mb-2 block text-sm font-medium text-slate-700">Especialidad</label>
           <div className="relative">
-            <select
-              name="specialty"
+            <ModernSelect 
               value={formData.specialty}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              className={getInputClasses("specialty")}
-            >
-              <option value="">Seleccionar especialidad...</option>
-              <option value="Odontología">Odontología</option>
-              <option value="Cardiología">Cardiología</option>
-              <option value="Pediatría">Pediatría</option>
-              <option value="Dermatología">Dermatología</option>
-            </select>
+              onChange={(valor: string) => {
+                setFormData({ ...formData, specialty: valor });
+                setTouched({ ...touched, specialty: true });
+              }}
+            />
             {touched.specialty && isValid.specialty && <CheckIcon select />}
           </div>
         </div>
@@ -214,5 +209,55 @@ function SpinnerIcon() {
       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
     </svg>
+  );
+}
+
+function ModernSelect({ value, onChange }: { value: string, onChange: (val: string) => void }) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const especialidades = [
+    "Odontología",
+    "Cardiología",
+    "Pediatría",
+    "Dermatología"
+  ];
+
+  return (
+    <div className="relative w-full font-sans">
+      <button
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full bg-white border border-slate-200 text-slate-700 py-3 px-4 rounded-lg flex justify-between items-center transition-all focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none"
+      >
+        <span className={!value ? "text-slate-400" : "text-slate-700"}>
+          {value || "Seleccionar especialidad..."}
+        </span>
+        <svg
+          className={`w-5 h-5 text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      {isOpen && (
+        <ul className="absolute z-10 w-full mt-1 bg-white border border-slate-200 rounded-lg shadow-lg overflow-hidden animate-fade-in">
+          {especialidades.map((especialidad) => (
+            <li
+              key={especialidad}
+              onClick={() => {
+                onChange(especialidad);
+                setIsOpen(false);
+              }}
+              className="px-4 py-3 text-slate-700 hover:bg-teal-50 hover:text-teal-700 cursor-pointer transition-colors duration-150"
+            >
+              {especialidad}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
